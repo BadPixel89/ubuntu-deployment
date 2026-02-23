@@ -1,0 +1,42 @@
+There is an app registration for Entra ID auth:
+
+uod-ubuntu-oidc-prd
+
+The requirements on the system are:
+
+* Edge
+* Intune Portal
+* authd-msentraid
+
+These are all installed either via the install-bloat.sh script during image customisation
+or by the configure-authd.sh script after first login
+
+Order of operation:
+
+Customise image
+Etch the image to bootable drive
+Run installer as normal until automated install option, then enter: http://<fileserver>/autoinstall.yaml
+<fileserver> will be replaced by the hostname of the device you are running the linserve exe on
+
+login to the account created by the installer
+    orcdelivery
+    <use the pass in the autoinstall file>
+
+PIM your zz account
+
+Login to Edge with your regular account
+
+Login to intune portal with your ZZ 
+    the device should be created in intune 
+        *** this currenty does not create a compliant device (conditional access) ***
+        *** this needs a perm group like jamf connect to be available to non-zz accounts ***
+
+run the configure authd application from the launcher
+
+at the login screen click "not listed"
+enter your normal account@derby.ac.uk
+click Entra when asked to select an auth broker
+
+*** this is where we are failing now (conditional access) ***
+
+
